@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Happy Anniversary 💖</title>
+<style>
+  :root{
+    --accent:#ffb703; --accent2:#ff6b6b;
+    --bg-dark:#0d0d0f; --bg-light:#fff9f0; --ink:#111;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0; font-family:system-ui,Segoe UI,Arial;
+    color:#fff; background:var(--bg-dark);
+    display:flex; align-items:center; justify-content:center;
+    transition:background 900ms ease, color 900ms ease;
+    overflow-x:hidden;
+  }
+  body.lit{ background:var(--bg-light); color:var(--ink); }
+  .wrap{width:min(900px,92%); text-align:center}
+  .hidden{display:none}
+
+  .panel{padding:clamp(28px,6vw,48px) 0}
+  .cta, .btn{
+    padding:1rem 1.6rem; font-size:clamp(18px,2.5vw,22px);
+    border:none; border-radius:14px; cursor:pointer;
+    font-weight:700; letter-spacing:.4px;
+    background:linear-gradient(180deg,#ffe066,#f1b104);
+    color:#111; box-shadow:0 8px 20px rgba(0,0,0,.25);
+    transition:transform .15s ease;
+  }
+  .cta:hover,.btn:hover{ transform:scale(1.05) }
+  .hint{opacity:.8; margin-top:1rem; font-size:clamp(14px,2vw,18px)}
+
+  .hello h1{font-size:clamp(44px,12vw,96px); margin:.2rem 0}
+  .hello h2{font-size:clamp(26px,7vw,42px); margin:0; color:#e44d96}
+
+  .cake-emoji{font-size:clamp(98px,20vw,150px); margin:1rem 0}
+  .final-card{background:#fff;color:#111;border-radius:20px;padding:2rem;
+    box-shadow:0 14px 30px rgba(0,0,0,.15); max-width:700px; margin:0 auto;}
+  .final-card img{max-width:100%; border-radius:14px; margin-top:1rem}
+
+  /* Slideshow */
+  .slideshow { position:relative; max-width:600px; margin:20px auto; }
+  .slides { display:none; }
+  .slides img { width:100%; border-radius:14px; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <!-- Password Gate -->
+  <section id="gate" class="panel">
+    <h2>🔒 Enter Password</h2>
+    <input id="pw" type="password" placeholder="Enter secret..." />
+    <button class="btn" id="pwBtn">Unlock</button>
+    <div id="pwMsg" style="color:red;display:none">Wrong password 💔</div>
+  </section>
+
+  <!-- STEP 0: Lights off -->
+  <section id="step0" class="panel hidden">
+    <button class="cta" id="lightBtn">💡 LIGHT UP THE ROOM</button>
+    <div class="hint">Click to reveal the surprise ✨</div>
+  </section>
+
+  <!-- STEP 1: Hello -->
+  <section id="step1" class="panel hello hidden">
+    <h1>Hello</h1>
+    <h2>Samrat</h2>
+  </section>
+
+  <!-- STEP 2: Cake -->
+  <section id="step2" class="panel hidden">
+    <div class="cake-emoji">🎂</div>
+    <h2>I Baked an Anniversary Cake For You!</h2>
+    <p class="hint">Make a wish and cut the cake, bb…</p>
+    <button class="btn" id="cutBtn">🔪 Cut the Cake!</button>
+  </section>
+
+  <!-- STEP 3: Floating message -->
+  <section id="step3" class="panel hidden">
+    <h1>Every Moment</h1>
+    <h2 style="color:#e44d96">With You</h2>
+    <p style="opacity:.8">is pure magic ✨</p>
+  </section>
+
+  <!-- STEP 4: Final card with slideshow -->
+  <section id="step4" class="panel hidden">
+    <div class="final-card">
+      <h3>Happy 9 Months Anniversary 💞</h3>
+      <p>Here’s to many more memories together. I love you! 💗</p>
+
+      <!-- Slideshow -->
+      <div class="slideshow">
+        <div class="slides"><img src="https://picsum.photos/600/400?random=1" alt="Memory 1"></div>
+        <div class="slides"><img src="https://picsum.photos/600/400?random=2" alt="Memory 2"></div>
+        <div class="slides"><img src="https://picsum.photos/600/400?random=3" alt="Memory 3"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Background Music -->
+<audio id="bgMusic" loop>
+  <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  const steps = ['gate','step0','step1','step2','step3','step4'];
+  const show = id => document.getElementById(id).classList.remove('hidden');
+  const hide = id => document.getElementById(id).classList.add('hidden');
+  let current=0;
+
+  function go(n){steps.forEach((s,i)=> i===n?show(s):hide(s)); current=n;}
+
+  // Password gate
+  document.getElementById('pwBtn').onclick=()=>{
+    const pw=document.getElementById('pw').value;
+    if(pw==="251584"){ go(1); }
+    else document.getElementById('pwMsg').style.display='block';
+  };
+
+  // Light button
+  document.getElementById('lightBtn').onclick=()=>{
+    document.body.classList.add('lit');
+    go(2);
+    document.getElementById('bgMusic').play().catch(()=>{});
+    setTimeout(()=>go(3),2000);
+  };
+
+  // Cake
+  document.getElementById('cutBtn').onclick=()=>{
+    go(4);
+    startSlideshow();
+  };
+
+  // Slideshow
+  let slideIndex=0;
+  function startSlideshow(){
+    const slides=document.getElementsByClassName("slides");
+    for(let i=0;i<slides.length;i++){slides[i].style.display="none";}
+    slideIndex++;
+    if(slideIndex>slides.length){slideIndex=1}
+    slides[slideIndex-1].style.display="block";
+    setTimeout(startSlideshow,2500);
+  }
+</script>
+</body>
+</html>
